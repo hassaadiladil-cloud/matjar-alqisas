@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>متجر القصص</title>
+  <style>
+    :root {
+      --bg: #101010;
+      --panel: #191919;
+      --panel-2: #222;
+      --gold: #d6b15e;
+      --gold-light: #f0d58f;
+      --text: #f7f3e9;
+      --muted: #b9b2a3;
+      --line: rgba(214,177,94,.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Tahoma, Arial, sans-serif; line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(16,16,16,.96);
+      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.2rem; font-weight: 800; }
+    .logo {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--gold); border-radius: 13px; color: var(--gold);
+      font-size: 1.3rem;
+    }
+    .nav small { color: var(--muted); }
+    .hero { padding: 66px 0 42px; text-align: center; }
+    .eyebrow { color: var(--gold); font-size: .9rem; letter-spacing: .5px; }
+    h1 { margin: 12px 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.25; }
+    h1 span { color: var(--gold-light); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+    .search { width: min(520px, 100%); margin: auto; display: flex; gap: 8px; }
+    input {
+      min-width: 0; flex: 1; padding: 13px 16px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--text);
+      font: inherit; outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 22px 0 18px; }
+    h2 { margin: 0; font-size: 1.45rem; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 58px; }
+    .card {
+      overflow: hidden; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 18px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .cover {
+      height: 190px; display: grid; place-items: center; text-align: center;
+      background: radial-gradient(circle at 50% 35%, #4b3b1e, #211b12 58%, #171717);
+      color: var(--gold-light); padding: 20px; font-size: 1.4rem; font-weight: 800;
+    }
+    .cover small { display: block; color: #d2c5a7; font-size: .75rem; font-weight: 400; }
+    .details { padding: 16px; }
+    .details h3 { margin: 0 0 5px; font-size: 1.08rem; }
+    .details p { margin: 0 0 13px; color: var(--muted); font-size: .88rem; min-height: 48px; }
+    .buy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { color: var(--gold-light); font-weight: 800; direction: ltr; }
+    button {
+      border: 0; border-radius: 11px; padding: 10px 15px; cursor: pointer;
+      font: inherit; font-weight: 700; background: var(--gold); color: #17130a;
+    }
+    button:hover { background: var(--gold-light); }
+    .note {
+      border: 1px dashed var(--line); border-radius: 14px; padding: 14px 16px;
+      color: var(--muted); margin: 0 0 48px; font-size: .9rem;
+    }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); text-align: center; font-size: .85rem; }
+    .empty { display: none; color: var(--muted); text-align: center; padding: 25px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } .cover { height: 155px; } }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .nav small { display: none; }
+      .cover { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="logo">ك</span>
+        <span>متجر القصص</span>
+      </a>
+      <small>قصص • روايات • مجلات • ملفات PDF</small>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">عالمك الرقمي للقراءة</div>
+      <h1>اكتشف حكايتك <span>القادمة</span></h1>
+      <p>تصفّح القصص والروايات والمجلات الرقمية، واختر الملف الذي ترغب بشرائه.</p>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="ابحث عن قصة أو مجلة..." aria-label="ابحث عن ملف">
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>أحدث الملفات</h2>
+          <p>نماذج تجريبية — سنضيف ملفاتك وأسعارك لاحقاً.</p>
+        </div>
+      </div>
+
+      <div class="grid" id="products">
+        <article class="card" data-search="رحلة إلى المجهول قصة رواية">
+          <div class="cover">رحلة إلى المجهول<small>قصة رقمية</small></div>
+          <div class="details">
+            <h3>رحلة إلى المجهول</h3>
+            <p>قصة مشوّقة بصيغة PDF. هذا وصف تجريبي قابل للتغيير.</p>
+            <div class="buy-row"><span class="price">$3.00</span><button onclick="buy('رحلة إلى المجهول', '3.00')">شراء</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-search="أسرار الليل مجلة">
+          <div class="cover">أسرار الليل<small>مجلة رقمية</small></div>
+          <div class="details">
+            <h3>أسرار الليل</h3>
+            <p>مجلة رقمية للقراءة والاحتفاظ بها على جهازك بعد الشراء.</p>
+            <div class="buy-row"><span class="price">$5.00</span><button onclick="buy('أسرار الليل', '5.00')">شراء</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-search="عالم الحكايات روايات">
+          <div class="cover">عالم الحكايات<small>مجموعة روايات</small></div>
+          <div class="details">
+            <h3>عالم الحكايات</h3>
+            <p>مجموعة روايات بصيغة PDF. أضيفي وصف الملف الحقيقي هنا.</p>
+            <div class="buy-row"><span class="price">$2.00</span><button onclick="buy('عالم الحكايات', '2.00')">شراء</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">ما لقينا ملفات تطابق بحثك.</div>
+      <div class="note">تنبيه: هذه نسخة تصميم أولية فقط. أزرار الشراء تجريبية حالياً؛ لم نربط بعد بوت تيليغرام أو الدفع أو ملفات PDF الحقيقية.</div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> متجر القصص — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    // في المرحلة القادمة نضع اسم بوت تيليغرام الخاص بك هنا.
+    const TELEGRAM_BOT_USERNAME = "";
+
+    function buy(title, price) {
+      if (!TELEGRAM_BOT_USERNAME) {
+        alert("زر الشراء جاهز للتوصيل. في المرحلة القادمة سنربطه ببوت تيليغرام الخاص بمتجرك.");
+        return;
+      }
+      const message = `أريد شراء: ${title} — السعر: $${price}`;
+      const url = `https://t.me/${TELEGRAM_BOT_USERNAME}?start=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const searchInput = document.getElementById("searchInput");
+    const cards = [...document.querySelectorAll(".card")];
+    const emptyState = document.getElementById("emptyState");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = card.dataset.search.toLowerCase().includes(query);
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      emptyState.style.display = visible ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
